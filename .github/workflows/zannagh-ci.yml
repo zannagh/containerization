@@ -30,7 +30,8 @@ jobs:
 
       # One bounded step per test target, so a hang names its target and any failure fails the run.
       # Skipped: suites that boot VMs (hosted runners have no nested virtualization) and the keychain
-      # suite (no unlocked login keychain on a headless runner; it waits forever).
+      # suite (no unlocked login keychain on a headless runner; it waits forever). OCIClientTests and
+      # ImageStoreImagePullTests talk to several live public registries and stalled a tag build.
       - name: Tests (ContainerizationArchiveTests)
         timeout-minutes: 10
         run: make test FILTER='^ContainerizationArchiveTests\.' SWIFT_CONFIGURATION_EXTRA=""
@@ -45,13 +46,13 @@ jobs:
         run: make test FILTER='^ContainerizationNetlinkTests\.' SWIFT_CONFIGURATION_EXTRA=""
       - name: Tests (ContainerizationOCITests)
         timeout-minutes: 10
-        run: make test FILTER='^ContainerizationOCITests\.' SWIFT_CONFIGURATION_EXTRA=""
+        run: make test FILTER='^ContainerizationOCITests\.' SWIFT_CONFIGURATION_EXTRA="--skip OCIClientTests"
       - name: Tests (ContainerizationOSTests)
         timeout-minutes: 10
         run: make test FILTER='^ContainerizationOSTests\.' SWIFT_CONFIGURATION_EXTRA="--skip KeychainQuery"
       - name: Tests (ContainerizationUnitTests)
         timeout-minutes: 10
-        run: make test FILTER='^ContainerizationUnitTests\.' SWIFT_CONFIGURATION_EXTRA="--skip ContainerManagerTests --skip LinuxContainerTests"
+        run: make test FILTER='^ContainerizationUnitTests\.' SWIFT_CONFIGURATION_EXTRA="--skip ContainerManagerTests --skip LinuxContainerTests --skip ImageStoreImagePullTests"
       - name: Tests (CloudHypervisorTests)
         timeout-minutes: 10
         run: make test FILTER='^CloudHypervisorTests\.' SWIFT_CONFIGURATION_EXTRA=""
