@@ -104,7 +104,11 @@ let package = Package(
         ),
         .testTarget(
             name: "ContainerizationUnitTests",
-            dependencies: ["Containerization", "CloudHypervisor"],
+            dependencies: [
+                "Containerization",
+                "CloudHypervisor",
+                .product(name: "SwiftProtobuf", package: "swift-protobuf"),
+            ],
             path: "Tests/ContainerizationTests",
             resources: [
                 .copy("ImageTests/Resources/scratch.tar"),

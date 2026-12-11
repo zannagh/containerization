@@ -151,7 +151,13 @@ extension Vminitd: VirtualMachineAgent {
                         workingsetRefaultFile: protoStats.memory.workingsetRefaultFile,
                         pgstealKswapd: protoStats.memory.pgstealKswapd,
                         pgstealDirect: protoStats.memory.pgstealDirect,
-                        pgstealKhugepaged: protoStats.memory.pgstealKhugepaged
+                        pgstealKhugepaged: protoStats.memory.pgstealKhugepaged,
+                        shmem: protoStats.memory.shmem,
+                        fileMapped: protoStats.memory.fileMapped,
+                        activeFile: protoStats.memory.activeFile,
+                        fileDirty: protoStats.memory.fileDirty,
+                        fileWriteback: protoStats.memory.fileWriteback,
+                        sock: protoStats.memory.sock
                     ) : nil,
                 cpu: categories.contains(.cpu) && protoStats.hasCpu
                     ? .init(

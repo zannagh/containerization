@@ -1672,6 +1672,18 @@ public nonisolated struct Com_Apple_Containerization_Sandbox_V3_MemoryStats: Sen
 
   public var pgstealKhugepaged: UInt64 = 0
 
+  public var shmem: UInt64 = 0
+
+  public var fileMapped: UInt64 = 0
+
+  public var activeFile: UInt64 = 0
+
+  public var fileDirty: UInt64 = 0
+
+  public var fileWriteback: UInt64 = 0
+
+  public var sock: UInt64 = 0
+
   public var unknownFields = SwiftProtobuf.UnknownStorage()
 
   public init() {}
@@ -4627,7 +4639,7 @@ nonisolated extension Com_Apple_Containerization_Sandbox_V3_ProcessStats: SwiftP
 
 nonisolated extension Com_Apple_Containerization_Sandbox_V3_MemoryStats: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
   public static let protoMessageName: String = _protobuf_package + ".MemoryStats"
-  public static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{3}usage_bytes\0\u{3}limit_bytes\0\u{3}swap_usage_bytes\0\u{3}swap_limit_bytes\0\u{3}cache_bytes\0\u{3}kernel_stack_bytes\0\u{3}slab_bytes\0\u{3}page_faults\0\u{3}major_page_faults\0\u{3}inactive_file\0\u{1}anon\0\u{3}workingset_refault_anon\0\u{3}workingset_refault_file\0\u{3}pgsteal_kswapd\0\u{3}pgsteal_direct\0\u{3}pgsteal_khugepaged\0")
+  public static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{3}usage_bytes\0\u{3}limit_bytes\0\u{3}swap_usage_bytes\0\u{3}swap_limit_bytes\0\u{3}cache_bytes\0\u{3}kernel_stack_bytes\0\u{3}slab_bytes\0\u{3}page_faults\0\u{3}major_page_faults\0\u{3}inactive_file\0\u{1}anon\0\u{3}workingset_refault_anon\0\u{3}workingset_refault_file\0\u{3}pgsteal_kswapd\0\u{3}pgsteal_direct\0\u{3}pgsteal_khugepaged\0\u{1}shmem\0\u{3}file_mapped\0\u{3}active_file\0\u{3}file_dirty\0\u{3}file_writeback\0\u{1}sock\0")
 
   public mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
     while let fieldNumber = try decoder.nextFieldNumber() {
@@ -4651,6 +4663,12 @@ nonisolated extension Com_Apple_Containerization_Sandbox_V3_MemoryStats: SwiftPr
       case 14: try { try decoder.decodeSingularUInt64Field(value: &self.pgstealKswapd) }()
       case 15: try { try decoder.decodeSingularUInt64Field(value: &self.pgstealDirect) }()
       case 16: try { try decoder.decodeSingularUInt64Field(value: &self.pgstealKhugepaged) }()
+      case 17: try { try decoder.decodeSingularUInt64Field(value: &self.shmem) }()
+      case 18: try { try decoder.decodeSingularUInt64Field(value: &self.fileMapped) }()
+      case 19: try { try decoder.decodeSingularUInt64Field(value: &self.activeFile) }()
+      case 20: try { try decoder.decodeSingularUInt64Field(value: &self.fileDirty) }()
+      case 21: try { try decoder.decodeSingularUInt64Field(value: &self.fileWriteback) }()
+      case 22: try { try decoder.decodeSingularUInt64Field(value: &self.sock) }()
       default: break
       }
     }
@@ -4705,6 +4723,24 @@ nonisolated extension Com_Apple_Containerization_Sandbox_V3_MemoryStats: SwiftPr
     if self.pgstealKhugepaged != 0 {
       try visitor.visitSingularUInt64Field(value: self.pgstealKhugepaged, fieldNumber: 16)
     }
+    if self.shmem != 0 {
+      try visitor.visitSingularUInt64Field(value: self.shmem, fieldNumber: 17)
+    }
+    if self.fileMapped != 0 {
+      try visitor.visitSingularUInt64Field(value: self.fileMapped, fieldNumber: 18)
+    }
+    if self.activeFile != 0 {
+      try visitor.visitSingularUInt64Field(value: self.activeFile, fieldNumber: 19)
+    }
+    if self.fileDirty != 0 {
+      try visitor.visitSingularUInt64Field(value: self.fileDirty, fieldNumber: 20)
+    }
+    if self.fileWriteback != 0 {
+      try visitor.visitSingularUInt64Field(value: self.fileWriteback, fieldNumber: 21)
+    }
+    if self.sock != 0 {
+      try visitor.visitSingularUInt64Field(value: self.sock, fieldNumber: 22)
+    }
     try unknownFields.traverse(visitor: &visitor)
   }
 
@@ -4725,6 +4761,12 @@ nonisolated extension Com_Apple_Containerization_Sandbox_V3_MemoryStats: SwiftPr
     if lhs.pgstealKswapd != rhs.pgstealKswapd {return false}
     if lhs.pgstealDirect != rhs.pgstealDirect {return false}
     if lhs.pgstealKhugepaged != rhs.pgstealKhugepaged {return false}
+    if lhs.shmem != rhs.shmem {return false}
+    if lhs.fileMapped != rhs.fileMapped {return false}
+    if lhs.activeFile != rhs.activeFile {return false}
+    if lhs.fileDirty != rhs.fileDirty {return false}
+    if lhs.fileWriteback != rhs.fileWriteback {return false}
+    if lhs.sock != rhs.sock {return false}
     if lhs.unknownFields != rhs.unknownFields {return false}
     return true
   }

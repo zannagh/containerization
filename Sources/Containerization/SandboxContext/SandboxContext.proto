@@ -454,6 +454,14 @@ message MemoryStats {
   uint64 pgsteal_kswapd = 14;
   uint64 pgsteal_direct = 15;
   uint64 pgsteal_khugepaged = 16;
+  // Shared memory (tmpfs, shm): counted in cache_bytes but not reclaimable without swap.
+  uint64 shmem = 17;
+  // Page cache that is mapped into a process (binaries, mmapped files).
+  uint64 file_mapped = 18;
+  uint64 active_file = 19;
+  uint64 file_dirty = 20;
+  uint64 file_writeback = 21;
+  uint64 sock = 22;
 }
 
 message CPUStats {
