@@ -1,0 +1,31 @@
+name: CI
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: [zannagh/main]
+  pull_request:
+    branches: [zannagh/main]
+  workflow_call:
+
+jobs:
+  build-and-test:
+    name: Build and unit tests
+    runs-on: macos-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+
+      - name: Build
+        run: make containerization
+
+      - name: Unit tests
+        run: make test
