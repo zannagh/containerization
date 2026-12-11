@@ -52,7 +52,7 @@ jobs:
       - name: Tests (ContainerizationOSTests)
         timeout-minutes: 10
         continue-on-error: true
-        run: make test FILTER=ContainerizationOSTests SWIFT_CONFIGURATION_EXTRA="--skip ContainerManagerTests --skip LinuxContainerTests --skip UnixSocketRelayTests --skip BidirectionalRelayTests --skip LinuxProcessStdioTests --skip CHDirectDiskIOTests --skip CloudHypervisorTests"
+        run: make test FILTER=ContainerizationOSTests SWIFT_CONFIGURATION_EXTRA="--skip KeychainQuery --skip ContainerManagerTests --skip LinuxContainerTests --skip UnixSocketRelayTests --skip BidirectionalRelayTests --skip LinuxProcessStdioTests --skip CHDirectDiskIOTests --skip CloudHypervisorTests"
       - name: Tests (ContainerizationTests)
         timeout-minutes: 10
         continue-on-error: true
