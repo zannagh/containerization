@@ -23,6 +23,8 @@ public struct WriteFileFlags {
     public var createParentDirectories = false
     public var append = false
     public var create = false
+
+    public init() {}
 }
 
 public enum FilesystemOperation: Sendable {

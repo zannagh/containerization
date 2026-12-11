@@ -1887,6 +1887,12 @@ extension Initd: Com_Apple_Containerization_Sandbox_V3_SandboxContext.SimpleServ
                     $0.pgstealKswapd = memory.pgstealKswapd
                     $0.pgstealDirect = memory.pgstealDirect
                     $0.pgstealKhugepaged = memory.pgstealKhugepaged
+                    $0.shmem = memory.shmem
+                    $0.fileMapped = memory.fileMapped
+                    $0.activeFile = memory.activeFile
+                    $0.fileDirty = memory.fileDirty
+                    $0.fileWriteback = memory.fileWriteback
+                    $0.sock = memory.sock
                 }
             }
 

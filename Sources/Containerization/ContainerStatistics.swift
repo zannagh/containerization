@@ -78,6 +78,16 @@ public struct ContainerStatistics: Sendable {
         public var pgstealKswapd: UInt64
         public var pgstealDirect: UInt64
         public var pgstealKhugepaged: UInt64
+        /// Shared memory (tmpfs, shm). Part of `cacheBytes`, but not reclaimable without swap.
+        /// Zero when the guest agent does not report it.
+        public var shmem: UInt64
+        /// Page cache mapped into processes. Zero when the guest agent does not report it.
+        public var fileMapped: UInt64
+        /// Page cache on the active list. Zero when the guest agent does not report it.
+        public var activeFile: UInt64
+        public var fileDirty: UInt64
+        public var fileWriteback: UInt64
+        public var sock: UInt64
 
         public init(
             usageBytes: UInt64,
@@ -95,7 +105,13 @@ public struct ContainerStatistics: Sendable {
             workingsetRefaultFile: UInt64 = 0,
             pgstealKswapd: UInt64 = 0,
             pgstealDirect: UInt64 = 0,
-            pgstealKhugepaged: UInt64 = 0
+            pgstealKhugepaged: UInt64 = 0,
+            shmem: UInt64 = 0,
+            fileMapped: UInt64 = 0,
+            activeFile: UInt64 = 0,
+            fileDirty: UInt64 = 0,
+            fileWriteback: UInt64 = 0,
+            sock: UInt64 = 0
         ) {
             self.usageBytes = usageBytes
             self.limitBytes = limitBytes
@@ -113,6 +129,12 @@ public struct ContainerStatistics: Sendable {
             self.pgstealKswapd = pgstealKswapd
             self.pgstealDirect = pgstealDirect
             self.pgstealKhugepaged = pgstealKhugepaged
+            self.shmem = shmem
+            self.fileMapped = fileMapped
+            self.activeFile = activeFile
+            self.fileDirty = fileDirty
+            self.fileWriteback = fileWriteback
+            self.sock = sock
         }
     }
 
