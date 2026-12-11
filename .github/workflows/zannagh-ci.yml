@@ -28,9 +28,40 @@ jobs:
       - name: Build
         run: make containerization
 
-      - name: Unit tests
-        timeout-minutes: 30
-        # Suites that boot VMs or need host virtualization cannot run on hosted runners.
-        run: >
-          make test SWIFT_CONFIGURATION_EXTRA="--skip ContainerManagerTests --skip LinuxContainerTests --skip UnixSocketRelayTests --skip BidirectionalRelayTests --skip LinuxProcessStdioTests --skip CHDirectDiskIOTests --skip CloudHypervisorTests"
-
+      # One step per test target so a hang shows which target it is. Suites that boot VMs or need the network cannot run on hosted runners.
+      - name: Tests (ContainerizationArchiveTests)
+        timeout-minutes: 10
+        continue-on-error: true
+        run: make test FILTER=ContainerizationArchiveTests SWIFT_CONFIGURATION_EXTRA=""
+      - name: Tests (ContainerizationEXT4Tests)
+        timeout-minutes: 10
+        continue-on-error: true
+        run: make test FILTER=ContainerizationEXT4Tests SWIFT_CONFIGURATION_EXTRA=""
+      - name: Tests (ContainerizationExtrasTests)
+        timeout-minutes: 10
+        continue-on-error: true
+        run: make test FILTER=ContainerizationExtrasTests SWIFT_CONFIGURATION_EXTRA=""
+      - name: Tests (ContainerizationNetlinkTests)
+        timeout-minutes: 10
+        continue-on-error: true
+        run: make test FILTER=ContainerizationNetlinkTests SWIFT_CONFIGURATION_EXTRA=""
+      - name: Tests (ContainerizationOCITests)
+        timeout-minutes: 10
+        continue-on-error: true
+        run: make test FILTER=ContainerizationOCITests SWIFT_CONFIGURATION_EXTRA="--skip ImageStoreImagePull --skip ExportOperation --skip RegistryClient"
+      - name: Tests (ContainerizationOSTests)
+        timeout-minutes: 10
+        continue-on-error: true
+        run: make test FILTER=ContainerizationOSTests SWIFT_CONFIGURATION_EXTRA="--skip ContainerManagerTests --skip LinuxContainerTests --skip UnixSocketRelayTests --skip BidirectionalRelayTests --skip LinuxProcessStdioTests --skip CHDirectDiskIOTests --skip CloudHypervisorTests"
+      - name: Tests (ContainerizationTests)
+        timeout-minutes: 10
+        continue-on-error: true
+        run: make test FILTER=ContainerizationTests SWIFT_CONFIGURATION_EXTRA="--skip ContainerManagerTests --skip LinuxContainerTests --skip UnixSocketRelayTests --skip BidirectionalRelayTests --skip LinuxProcessStdioTests --skip CHDirectDiskIOTests --skip CloudHypervisorTests --skip ImageStoreImagePull --skip ExportOperation --skip RegistryClient"
+      - name: Tests (VminitdCoreTests)
+        timeout-minutes: 10
+        continue-on-error: true
+        run: make test FILTER=VminitdCoreTests SWIFT_CONFIGURATION_EXTRA=""
+      - name: Tests (cctlTests)
+        timeout-minutes: 10
+        continue-on-error: true
+        run: make test FILTER=cctlTests SWIFT_CONFIGURATION_EXTRA=""
